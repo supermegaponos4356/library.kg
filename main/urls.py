@@ -19,7 +19,7 @@ from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
 from book.views import  hello_world_view, about_me_view, favorite_writer, datetime_view
-from myShop.views import phone_list_view
+from myShop.views import phone_list_view, phone_detail_view
 
 
 urlpatterns = [
@@ -28,7 +28,8 @@ urlpatterns = [
     path('about_me/', about_me_view),
     path('writer/', favorite_writer),
     path('datetime/', datetime_view),
-    path('phonelist/', phone_list_view)
+    path('phonelist/', phone_list_view, name='phone_list'),
+    path('phonelist/<int:pk>/', phone_detail_view, name='phone_detail'),
 
 
 

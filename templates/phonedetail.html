@@ -1,0 +1,40 @@
+<a href="{% url 'phone_list' %}">Назад к списку</a>
+
+<h1>{{ product.name }}</h1>
+
+<h2>Характеристики</h2>
+<ul>
+    <li>Цена: {{ product.price }}</li>
+    <li>Размер: {{ product.size }}</li>
+    <li>Вес: {{ product.weight }}</li>
+    <li>Процессор: {{ product.processor }}</li>
+    <li>Камера: {{ product.camera }}</li>
+    <li>Батарея: {{ product.battery }}</li>
+</ul>
+
+<h2>Описание</h2>
+<p>{{ product.description }}</p>
+
+<h3>Серийный номер</h3>
+{% if serial %}
+    <p>{{ serial.number }}</p>
+{% elif product.serial_number %}
+    <p>{{ product.serial_number.number }}</p>
+{% else %}
+    <p>Серийный номер не указан.</p>
+{% endif %}
+
+<h3>Комментарии</h3>
+<ol>
+    {% for comment in comments %}
+        <li>
+            <h4>Оценка: {{ comment.mark }}</h4>
+            <p>{{ comment.description }}</p>
+            <p>{{ comment.created_at }}</p>
+        </li>
+    {% empty %}
+        <li>
+            <p>Комментариев пока нет.</p>
+        </li>
+    {% endfor %}
+</ol>

@@ -33,4 +33,4 @@ class CommentPhone(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f'{self.car_choice}-{self.mark}'
+        return f'{self.phone_choice}-{self.mark}'

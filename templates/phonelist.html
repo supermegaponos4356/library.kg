@@ -2,6 +2,7 @@
     {% for i in phone %}
 
     <li>
+        <a href="{% url 'phone_detail' i.pk %}"><h2>{{ i.name }}</h2></a>
         <h2>{{ i.name }}</h2>
         <p>{{ i.size }}</p>
         <p>{{ i.price }}</p>
