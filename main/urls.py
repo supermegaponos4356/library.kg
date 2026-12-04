@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
-from book.views import  hello_world_view, about_me_view, favorite_writer, datetime_view
+from book.views import  hello_world_view, about_me_view, favorite_writer, datetime_view, book_view, bookdetail_view
 from myShop.views import phone_list_view, phone_detail_view
 
 
@@ -28,8 +28,10 @@ urlpatterns = [
     path('about_me/', about_me_view),
     path('writer/', favorite_writer),
     path('datetime/', datetime_view),
+    path('booklist/', book_view),
+    path('bookdetail/<int:id>/', bookdetail_view, name='book_detail'),
     path('phonelist/', phone_list_view, name='phone_list'),
-    path('phonelist/<int:pk>/', phone_detail_view, name='phone_detail'),
+    path('phonelist/<int:id>/', phone_detail_view, name='phone_detail'),
 
 
 

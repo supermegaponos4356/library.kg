@@ -1,7 +1,5 @@
 from django.contrib import admin
-from myShop.models import CategoryCar, Car, StateNumberCar,CommentCar
+from book.models import Book
 
-admin.site.register(CategoryCar)
-admin.site.register(Car)
-admin.site.register(StateNumberCar)
-admin.site.register(CommentCar)
+
+admin.site.register(Book)

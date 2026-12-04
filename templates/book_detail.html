@@ -1,0 +1,34 @@
+<h1>{{ book.tittle }}</h1>
+
+{% if book.image_2 %}
+  <img src="{{ book.image_2.url }}" alt="Автор" width="340" height="250">
+{% endif %}
+
+{% if book.description %}
+  <p>{{ book.description }}</p>
+{% else %}
+  <p>Описание еще не добавлено.....</p>
+{% endif %}
+
+<p>Жанр: {{ book.genre }}</p>
+
+{% if book.audio_book %}
+  <a href="{{ book.audio_book }}">{{ book.audio_book }}</a>
+{% else %}
+  <p>аудиокнига еще не добавлена....</p>
+{% endif %}
+
+{% if book.created_at %}
+  <p>{{ book.created_at }}</p>
+{% endif %}
+
+
+
+
+
+
+
+
+
+
+
